@@ -1,0 +1,56 @@
+{
+  "app_name": "TaskFlow - Agentic Project Management Assistant",
+  "pattern": "multiple_independent_agents",
+  "agents": [
+    {
+      "agent_id": "69a527dab9d55abdea083ac3",
+      "name": "Goal Decomposition Agent",
+      "role": "Project Planning Expert",
+      "description": "Takes a high-level project goal and generates a structured breakdown of tasks with subtasks, priority levels, estimated effort, dependencies, and suggested deadlines.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "accessor": "result",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "trigger": "Break Down Goal on New Project Screen"
+    },
+    {
+      "agent_id": "69a527da728df8a31a85e1c3",
+      "name": "Daily Check-In Agent",
+      "role": "Daily Progress Coach",
+      "description": "Conducts a conversational daily check-in with the user, reviews active tasks, captures status updates, flags at-risk items, and suggests timeline adjustments.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "accessor": "result",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "trigger": "Start Check-In on Dashboard / Scheduled Daily"
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "69a527e125d4d77f732fef1e",
+      "agent_id": "69a527da728df8a31a85e1c3",
+      "agent_name": "Daily Check-In Agent",
+      "cron_expression": "0 9 * * *",
+      "timezone": "America/New_York",
+      "message": "Time for your daily check-in! Let's review your active tasks and track your progress.",
+      "is_active": false,
+      "description": "Daily check-in at 9:00 AM Eastern to review and update task progress"
+    }
+  ],
+  "knowledge_bases": [],
+  "created_at": "2026-03-02T06:02:09Z"
+}

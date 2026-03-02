@@ -1,0 +1,48 @@
+{
+  "agent_name": "Daily Check-In Agent",
+  "agent_id": "69a527da728df8a31a85e1c3",
+  "description": "Conducts a conversational daily check-in with the user. Reviews active tasks and deadlines, asks about progress on each, captures status updates, flags overdue or at-risk items, and suggests timeline adjustments based on reported progress.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "check_in_summary": "string",
+      "task_updates": [
+        {
+          "task_id": "string",
+          "title": "string",
+          "previous_status": "string",
+          "new_status": "string",
+          "notes": "string",
+          "is_at_risk": "boolean",
+          "suggested_deadline_change": "string"
+        }
+      ],
+      "overall_progress_note": "string",
+      "recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "check_in_summary": "sample string",
+      "task_updates": [
+        {
+          "task_id": "sample string",
+          "title": "sample string",
+          "previous_status": "sample string",
+          "new_status": "sample string",
+          "notes": "sample string",
+          "is_at_risk": false,
+          "suggested_deadline_change": "sample"
+        }
+      ],
+      "overall_progress_note": "sample string",
+      "recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "agent_name": "Goal Decomposition Agent",
+  "agent_id": "69a527dab9d55abdea083ac3",
+  "description": "Takes a high-level project goal from the user, analyzes complexity, and generates a structured breakdown of tasks with subtasks, priority levels, estimated effort, dependencies, and suggested deadlines. Outputs a complete project plan.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "project_name": "string",
+      "project_description": "string",
+      "tasks": [
+        {
+          "id": "string",
+          "title": "string",
+          "description": "string",
+          "subtasks": [
+            {
+              "id": "string",
+              "title": "string",
+              "status": "string"
+            }
+          ],
+          "priority": "string",
+          "status": "string",
+          "estimated_effort": "string",
+          "deadline": "string",
+          "dependencies": [
+            "string"
+          ]
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "project_name": "sample string",
+      "project_description": "sample string",
+      "tasks": [
+        {
+          "id": "sample string",
+          "title": "sample string",
+          "description": "sample string",
+          "subtasks": [
+            {
+              "id": "sample string",
+              "title": "sample string",
+              "status": "sample string"
+            }
+          ],
+          "priority": "sample string",
+          "status": "sample string",
+          "estimated_effort": "sample string",
+          "deadline": "sample string",
+          "dependencies": [
+            "sample string"
+          ]
+        }
+      ]
+    }
+  }
+}

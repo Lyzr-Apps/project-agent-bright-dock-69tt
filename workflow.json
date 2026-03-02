@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "goal_decomposition_agent",
+      "type": "Agent",
+      "label": "Goal Decomposition Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "daily_checkin_agent",
+      "type": "Agent",
+      "label": "Daily Check-In Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "goal_decomposition_agent"
+    },
+    {
+      "source": "goal_decomposition_agent",
+      "target": "daily_checkin_agent"
+    },
+    {
+      "source": "daily_checkin_agent",
+      "target": "output_node"
+    }
+  ]
+}
